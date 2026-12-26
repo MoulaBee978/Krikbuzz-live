@@ -95,7 +95,11 @@ This is the no-payment option, not an uptime promise. Free-tier limits and eligi
 6. Wait for services to become healthy. Open the Vercel URL in an incognito/private window; verify page load, score API, new account signup/login, prediction/chat/Ask, and live WebSocket updates. Cold starts are expected on free Render.
 7. In GitHub repository **Settings → Secrets and variables → Actions → Variables**, add `API_HEALTH_URL` with the full Render `/api/health` URL. The scheduled workflow checks it every 30 minutes and records failures; it does not ensure the site is awake continuously. Inspect Actions, Render logs, Supabase status, and provider expiry/quota notices regularly for 31 days.
 
-The public URL cannot be created from this workspace: GitHub/Render/Supabase/Vercel CLIs are not installed or authenticated here, and no Git remote is configured. You must connect the repo and set values in those provider dashboards. Once deployed, the Vercel URL is publicly accessible without login for viewing; signup is needed for fan features. See [ARCHITECTURE.md](ARCHITECTURE.md) for internals and trade-offs.
+### GitHub Pages frontend (for a GitHub-hosted public URL)
+
+GitHub Pages serves only static frontend files; it cannot run this FastAPI backend. First deploy the backend and database using the steps above. In GitHub, open **Settings → Secrets and variables → Actions → Variables** and add `VITE_API_BASE_URL` as `https://<render-service>.onrender.com/api` and `VITE_WS_URL` as `wss://<render-service>.onrender.com`. In **Settings → Pages**, choose **GitHub Actions** as the build/deployment source. The workflow at `.github/workflows/pages.yml` then builds the correct `/Krikbuzz-live/` asset base and deploys on a push to `master`; its URL appears in the Pages settings and deployment summary. Add that exact Pages origin to backend `CORS_ORIGINS`, then push/redeploy the backend if needed. If those backend variables are missing, the workflow deliberately stops with a clear message instead of publishing a broken app. For private repositories, check GitHub Pages plan eligibility.
+
+No live URL can be produced from this workspace yet because the backend hosting URL and database credentials must come from your provider accounts. See [ARCHITECTURE.md](ARCHITECTURE.md) for internals and trade-offs.
 
 ## 20-minute walkthrough guide
 

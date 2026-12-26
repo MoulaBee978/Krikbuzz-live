@@ -7,6 +7,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   root,
+  base: process.env.VITE_BASE_PATH || '/',
   envDir: path.dirname(root),
   plugins: [react()],
   server: {

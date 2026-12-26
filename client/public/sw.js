@@ -1,5 +1,6 @@
 const CACHE = 'krikbuzz-live-v1';
-const CORE = ['/', '/manifest.webmanifest'];
+const APP_ROOT = new URL('./', self.registration.scope).pathname;
+const CORE = [APP_ROOT, `${APP_ROOT}manifest.webmanifest`];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)).then(() => self.skipWaiting()));
@@ -28,6 +29,6 @@ self.addEventListener('fetch', (event) => {
   }
   event.respondWith(fetch(event.request).catch(async () => {
     const cached = await caches.match(event.request);
-    return cached || (event.request.mode === 'navigate' ? caches.match('/') : Response.error());
+    return cached || (event.request.mode === 'navigate' ? caches.match(APP_ROOT) : Response.error());
   }));
 });
