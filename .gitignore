@@ -1,0 +1,17 @@
+node_modules/
+client/dist/
+dist/
+.env
+data/
+*.sqlite
+*.sqlite3
+*.db
+*.db-*
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+backend/.env

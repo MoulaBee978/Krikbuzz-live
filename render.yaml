@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: krikbuzz-live-api
+    runtime: python
+    # Free public link; Render's free tier may sleep after inactivity, so cold starts are expected.
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: APP_ENV
+        value: production
+      - key: JWT_SECRET
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DEMO_FAN_EMAIL
+        sync: false
+      - key: DEMO_FAN_PASSWORD
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
